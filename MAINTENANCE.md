@@ -60,7 +60,7 @@ In the repo on GitHub: **Settings → Pages**
 - **Keycloak** experience: only under **DictaLabs** in `experience` bullets.
 - **Java Card**: both companies if accurate; adjust bullets in JSON only.
 - CV project lines: use each project’s `cvLine` field in `portfolio.json`.
-- Avoid special Unicode in CV-facing strings when possible (PDF uses Latin-1 fonts).
+- The CV PDF embeds IBM Plex Sans (`scripts/assets/fonts`, OFL), so Unicode such as – and · is fine. Keep it to one page: `npm run cv` warns if it overflows.
 
 ## Engineering samples (separate repo)
 
