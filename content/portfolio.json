@@ -7,7 +7,6 @@
     "location": "Pakistan (UTC+5)",
     "availability": "Available for full-time, contract & projects",
     "email": "talha.at43@gmail.com",
-    "phone": "+923043742912",
     "linkedin": "https://www.linkedin.com/in/talha-bilal-a74477154",
     "github": "https://github.com/talha-bilal",
     "portfolio": "https://talha-bilal.github.io/portfolio/",
@@ -59,10 +58,10 @@
   },
   "highlights": [
     { "value": "5+", "label": "Years experience" },
-    { "value": "8+", "label": "Production systems" },
+    { "value": "Keycloak", "label": "On-prem IAM in production" },
     { "value": "Lead", "label": "PKI & signing squad" }
   ],
-  "compliance": ["Enterprise SSO (OIDC)", "LDAP / Active Directory federation", "Audit-ready signing workflows", "Multi-tenant isolation", "GDPR-aware IAM design"],
+  "compliance": ["Enterprise SSO (OIDC)", "LDAP / Active Directory federation", "Audit-ready signing workflows", "Multi-tenant isolation"],
   "skillGroups": [
     {
       "label": "Backend & APIs",
@@ -119,18 +118,18 @@
   ],
   "experience": [
     {
-      "company": "Dictalabs",
+      "company": "DictaLabs",
       "industry": "Enterprise digital trust & signing (B2B PKI platform)",
       "title": "Technical Team Lead — Java Spring Boot & PKI",
       "period": "Aug 2024 – Present",
-      "location": "Pakistan · distributed team",
+      "location": "Pakistan",
       "bullets": [
         "Lead engineers owning microservices for PKI, CMS/PKCS#7 signing, and HSM-backed key operations across production tenants.",
         "Architected PKCS#11 integration layer (AWS CloudHSM, SoftHSM2) — improved signing stability via pooled sessions, idempotent retries, and operational runbooks.",
         "Built CSC-compliant remote signing service (credentials, info, signatures, timestamps) with OAuth-secured API access and HSM-backed signature creation for client apps.",
         "Delivered on-prem Keycloak in production: LDAP/Active Directory user federation, group-to-role mapping, OIDC clients for application SSO, realm policies, and custom SPIs for certificate-aware login where required.",
-        "Ship Java Card 3.x applets (RSA/ECDSA on-card) with GlobalPlatform lifecycle and host issuance tooling.",
-        "Drive RFC 3161 timestamping, OCSP/CRL hardening, and incident response with security and product leadership."
+        "Shipped Java Card 3.x applets (RSA/ECDSA on-card) with GlobalPlatform lifecycle and host issuance tooling.",
+        "Drove RFC 3161 timestamping, OCSP/CRL hardening, and incident response with security and product leadership."
       ]
     },
     {
@@ -375,11 +374,10 @@
   ],
   "cv": {
     "tagline": "Java | Spring Boot | Keycloak | AD/LDAP | OIDC SSO | PKI | HSM",
-    "availabilityLine": "Pakistan (UTC+5) | English - professional | Full-time, contract & projects",
-    "targetRoles": "Specializations: Senior Java / Spring Boot | Backend / Platform | IAM & PKI / Security Engineering",
+    "availabilityLine": "Pakistan (UTC+5) | English - professional | Open to full-time, contract & projects",
+    "targetRoles": "Target roles: Senior Java / Spring Boot | Backend / Platform | IAM & PKI / Security Engineering",
     "contactLines": [
       "talha.at43@gmail.com",
-      "Phone: +923043742912",
       "linkedin.com/in/talha-bilal-a74477154",
       "github.com/talha-bilal",
       "talha-bilal.github.io/portfolio"

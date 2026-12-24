@@ -29,11 +29,8 @@ def load_content() -> dict:
         return json.load(f)
 
 
-def skills_line(data: dict) -> str:
-    items = []
-    for group in data["skillGroups"]:
-        items.extend(group["items"])
-    return ", ".join(items)
+def skill_lines(data: dict) -> list[tuple[str, str]]:
+    return [(group["label"], ", ".join(group["items"])) for group in data["skillGroups"]]
 
 
 class CV(FPDF):
@@ -52,8 +49,7 @@ class CV(FPDF):
         self.set_text_color(0, 0, 0)
         self.ln(1)
         self.set_font("Helvetica", "", 9)
-        for line in cv["contactLines"]:
-            self.cell(0, 5, ascii_safe(line), new_x="LMARGIN", new_y="NEXT")
+        self.multi_cell(0, 5, ascii_safe("  |  ".join(cv["contactLines"])), new_x="LMARGIN", new_y="NEXT")
 
         availability = cv.get("availabilityLine")
         target_roles = cv.get("targetRoles")
@@ -87,6 +83,17 @@ class CV(FPDF):
         self.multi_cell(0, 5, ascii_safe(text))
         self.ln(2)
 
+    def labeled_lines(self, rows: list[tuple[str, str]]):
+        w = self.w - self.l_margin - self.r_margin
+        for label, text in rows:
+            self.set_x(self.l_margin)
+            self.set_font("Helvetica", "B", 10)
+            label_text = ascii_safe(f"{label}: ")
+            self.cell(self.get_string_width(label_text), 5, label_text)
+            self.set_font("Helvetica", "", 10)
+            self.multi_cell(0, 5, ascii_safe(text), new_x="LMARGIN", new_y="NEXT")
+        self.ln(2)
+
     def bullets(self, items: list[str]):
         self.set_font("Helvetica", "", 10)
         w = self.w - self.l_margin - self.r_margin
@@ -111,7 +118,7 @@ def main():
         pdf.bullets(key_strengths)
 
     pdf.section("CORE SKILLS")
-    pdf.body_text(skills_line(data))
+    pdf.labeled_lines(skill_lines(data))
 
     pdf.section("EXPERIENCE")
     for job in data["experience"]:
@@ -127,17 +134,8 @@ def main():
         pdf.bullets(job["bullets"])
         pdf.ln(1)
 
-    pdf.section("SELECTED PROJECTS")
-    featured = [p for p in data["projects"] if p.get("featured")]
-    rest = [p for p in data["projects"] if not p.get("featured")]
-    lines = [p.get("cvLine") or p["name"] for p in featured + rest[:3]]
-    pdf.bullets(lines)
-
-    if data.get("caseStudies"):
-        pdf.section("HIGHLIGHTS")
-        for cs in data["caseStudies"][:2]:
-            line = f"{cs['title']}: {cs['outcome']}"
-            pdf.bullets([line])
+    # Projects and case studies stay on the website; the PDF repeats them
+    # only in Experience bullets so the resume fits on one page.
 
     pdf.section("EDUCATION")
     pdf.body_text(f"{edu['degree']} - {edu['school']}, {edu['year']}")

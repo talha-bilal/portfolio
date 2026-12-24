@@ -57,7 +57,7 @@ In the repo on GitHub: **Settings → Pages**
 
 ## Content rules
 
-- **Keycloak** experience: only under **Dictalabs** in `experience` bullets.
+- **Keycloak** experience: only under **DictaLabs** in `experience` bullets.
 - **Java Card**: both companies if accurate; adjust bullets in JSON only.
 - CV project lines: use each project’s `cvLine` field in `portfolio.json`.
 - Avoid special Unicode in CV-facing strings when possible (PDF uses Latin-1 fonts).
