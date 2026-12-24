@@ -7,6 +7,7 @@
     "dev": "vite",
     "validate": "node scripts/validate-content.mjs",
     "cv": "python scripts/generate_cv.py",
+    "cv:private": "python scripts/generate_cv.py --private",
     "prebuild": "npm run validate && python scripts/generate_cv.py",
     "build": "vite build",
     "preview": "vite preview",

@@ -7,6 +7,10 @@ dist/
 # Generated resume (built from content/portfolio.json)
 public/*.pdf
 
+# Private CV build: phone number and output (never commit)
+content/private.json
+private/
+
 # Environment and OS
 .env
 .env.*

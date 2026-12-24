@@ -1,5 +1,17 @@
-"""Generate resume PDF from content/portfolio.json (single source of truth)."""
+"""Generate resume PDF from content/portfolio.json (single source of truth).
+
+Public build (default):  python scripts/generate_cv.py
+  -> public/Talha_Bilal_CV.pdf, published with the site. No phone number.
+
+Private build:           python scripts/generate_cv.py --private
+  -> private/Talha_Bilal_CV.pdf, for sending to recruiters directly.
+  Adds the phone number from content/private.json ({"phone": "..."}) or the
+  CV_PHONE environment variable. Both the file and the output folder are
+  gitignored, so the number never reaches the public repo or site.
+"""
+import argparse
 import json
+import os
 from pathlib import Path
 
 try:
@@ -10,6 +22,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "portfolio.json"
 OUT = ROOT / "public" / "Talha_Bilal_CV.pdf"
+PRIVATE_CONTENT = ROOT / "content" / "private.json"
+PRIVATE_OUT = ROOT / "private" / "Talha_Bilal_CV.pdf"
 FONTS = ROOT / "scripts" / "assets" / "fonts"
 
 FONT = "Plex"
@@ -23,6 +37,19 @@ BULLET_INDENT = 4         # mm from margin to bullet text
 def load_content() -> dict:
     with CONTENT.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_phone() -> str:
+    phone = os.environ.get("CV_PHONE", "").strip()
+    if not phone and PRIVATE_CONTENT.exists():
+        with PRIVATE_CONTENT.open(encoding="utf-8") as f:
+            phone = str(json.load(f).get("phone", "")).strip()
+    if not phone:
+        raise SystemExit(
+            f"Private CV needs a phone number: create {PRIVATE_CONTENT.relative_to(ROOT)} "
+            'with {"phone": "+92..."} or set CV_PHONE.'
+        )
+    return phone
 
 
 class CV(FPDF):
@@ -140,8 +167,18 @@ class CV(FPDF):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--private", action="store_true",
+                        help="include the phone number and write to private/ (not published)")
+    args = parser.parse_args()
+
     data = load_content()
     edu = data["education"]
+    out = OUT
+    if args.private:
+        lines = data["cv"]["contactLines"]
+        lines.insert(1, load_phone())  # after the email
+        out = PRIVATE_OUT
 
     pdf = CV(format="A4")
     pdf.set_margins(16, 13, 16)
@@ -180,9 +217,9 @@ def main():
     if pdf.page_no() > 1:
         print(f"WARNING: CV runs to {pdf.page_no()} pages")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    pdf.output(str(OUT))
-    print(f"Wrote {OUT}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pdf.output(str(out))
+    print(f"Wrote {out}")
 
 
 if __name__ == "__main__":

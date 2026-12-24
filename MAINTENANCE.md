@@ -55,6 +55,16 @@ In the repo on GitHub: **Settings → Pages**
 
 (If you switch to “GitHub Actions” as the source, select the **Deploy portfolio** workflow instead.)
 
+## Private CV (with phone number)
+
+The published CV has no phone number. For sending to recruiters directly:
+
+```bash
+npm run cv:private
+```
+
+This writes `private/Talha_Bilal_CV.pdf` with the phone number from `content/private.json` (`{"phone": "+92..."}`) or the `CV_PHONE` environment variable. Both are gitignored and never published.
+
 ## Content rules
 
 - **Keycloak** experience: only under **DictaLabs** in `experience` bullets.
